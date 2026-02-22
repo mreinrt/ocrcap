@@ -1,31 +1,40 @@
+# ---------------- Makefile for OCRCap ----------------
+
 # Compiler
 CC = gcc
 
 # Compiler flags
-CFLAGS = $(shell pkg-config --cflags gtk+-3.0 lept tesseract) -O2 -Wall
+CFLAGS = -O2 -Wall `pkg-config --cflags gtk+-3.0 lept tesseract`
 
 # Linker flags
-LIBS = $(shell pkg-config --libs gtk+-3.0 lept tesseract) -lm
-
-# Target executable
-TARGET = ocrcap
+LIBS = `pkg-config --libs gtk+-3.0 lept tesseract` -lm
 
 # Source files
-SRC = main.c
+SRC_OC = main.c
+SRC_PREFS = ocrcap_prefs.c
+
+# Target executables
+TARGET_OC = ocrcap
+TARGET_PREFS = ocrcap_prefs
 
 # Default build
-all: $(TARGET)
+all: $(TARGET_OC) $(TARGET_PREFS)
 
-# Build the target
-$(TARGET): $(SRC)
+# Build OCRCap
+$(TARGET_OC): $(SRC_OC)
+	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
+
+# Build Preferences module
+$(TARGET_PREFS): $(SRC_PREFS)
 	$(CC) $(CFLAGS) -o $@ $^ $(LIBS)
 
 # Clean build artifacts
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET_OC) $(TARGET_PREFS)
 
-# Optional installation
-install: $(TARGET)
-	install -Dm755 $(TARGET) /usr/local/bin/$(TARGET)
+# Install (optional)
+install: $(TARGET_OC) $(TARGET_PREFS)
+	install -Dm755 $(TARGET_OC) /usr/local/bin/$(TARGET_OC)
+	install -Dm755 $(TARGET_PREFS) /usr/local/bin/$(TARGET_PREFS)
 
 .PHONY: all clean install
