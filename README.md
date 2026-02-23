@@ -27,10 +27,11 @@ It is designed to work in desktop environments like XFCE, providing a quick way 
     ├── Forks CLIPBOARD xclip process (Ctrl+V)
     └── Exits after 2 seconds
 ```
-
+```
 Background xclip Processes
     ├── PRIMARY xclip ─── provides text for middle-click/context menu/triple-tap
     └── CLIPBOARD xclip ── provides text for Ctrl+V
+```
 
 ## Requirements
 - Linux (tested on Gentoo/XFCE4, should work on other distros with GTK3/X11)
